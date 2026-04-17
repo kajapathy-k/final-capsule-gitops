@@ -2,6 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
   name: final-capsule
+  namespace: final-capsule
 spec:
   replicas: 2
   strategy:

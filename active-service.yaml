@@ -2,6 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: active-svc
+  namespace: final-capsule
 spec:
   selector:
     app: final-capsule
