@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: final-capsule
+spec:
+  replicas: 2
+  strategy:
+    blueGreen:
+      activeService: active-svc
+      previewService: preview-svc
+      autoPromotionEnabled: false
+  selector:
+    matchLabels:
+      app: final-capsule
+  template:
+    metadata:
+      labels:
+        app: final-capsule
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/kajapathy-k/final-capsule:latest
+          ports:
+            - containerPort: 3000
